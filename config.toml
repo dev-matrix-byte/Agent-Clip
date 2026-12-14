@@ -1,0 +1,57 @@
+[paths]
+workspace_dir = "workspace"
+output_dir = "output"
+fonts_dir = "assets/fonts"
+
+[ingest]
+max_height = 1080
+audio_sample_rate = 16000
+# Limit download size to avoid RAM exhaustion on large videos
+max_filesize = "500M"
+# Prefer lower bitrate streams when available
+prefer_free_formats = true
+
+[transcribe]
+backend = "faster-whisper"
+model_size = "base.en"
+compute_type = "int8"
+cpu_threads = 4
+
+[highlight]
+ollama_url = "http://localhost:11434"
+ollama_model = "qwen2.5:3b"
+chunk_minutes = 8
+overlap_minutes = 1
+min_clip_seconds = 15.0
+max_clip_seconds = 75.0
+target_min_seconds = 20.0
+target_max_seconds = 60.0
+max_clips = 5
+start_pad_seconds = 0.15
+end_pad_seconds = 0.25
+
+[timeline]
+max_silence_gap = 0.45
+edge_pad_seconds = 0.08
+
+[captions]
+font_name = "Noto Sans"
+font_size = 76
+margin_v = 420
+max_words_per_chunk = 3
+max_chars_per_line = 20
+pause_break_seconds = 0.25
+highlight_color = "&H0000FFFF&"
+primary_color = "&H00FFFFFF&"
+outline_color = "&H00000000&"
+
+[render]
+width = 1080
+height = 1920
+framing_mode = "center" # "center" or "blurred_bg"
+video_codec = "libx264"
+preset = "veryfast"
+crf = 21
+threads = 4
+audio_bitrate = "192k"
+apply_loudnorm = true
